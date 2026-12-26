@@ -19,7 +19,7 @@ b2c slas client create \
 
 **Warning:** Use `--scopes` (plural) for client scopes, NOT `--scope` (singular).
 
-See `skill://b2c-slas` skill for more options.
+See `b2c-cli:b2c-slas` skill for more options.
 
 ## Get a Shopper Token (Private Client)
 
@@ -29,11 +29,11 @@ Using a private SLAS client with client credentials grant:
 
 ```bash
 # Set your credentials
-SHORTCODE="your-short-code" # see skill://b2c-config skill to find this value
+SHORTCODE="your-short-code" # see b2c-cli:b2c-config skill to find this value
 ORG="f_ecom_xxxx_xxx"
 SLAS_CLIENT_ID="your-client-id"
 SLAS_CLIENT_SECRET="your-client-secret"
-SITE="RefArch" # skill://b2c-sites skill to find site IDs
+SITE="RefArch" # b2c-cli:b2c-sites skill to find site IDs
 
 # Get access token
 TOKEN=$(curl -s "https://$SHORTCODE.api.commercecloud.salesforce.com/shopper/auth/v1/organizations/$ORG/oauth2/token" \

@@ -8,7 +8,7 @@ description: Create custom job steps for B2C Commerce batch processing. Use this
 
 This skill guides you through **creating new custom job steps** for Salesforce B2C Commerce batch processing.
 
-> **Running an existing job?** If you need to execute jobs or import site archives via CLI, use the `skill://b2c-job` skill instead.
+> **Running an existing job?** If you need to execute jobs or import site archives via CLI, use the `b2c-cli:b2c-job` skill instead.
 
 ## When to Use
 
@@ -164,7 +164,7 @@ Key rules (full details in the [jobs.xml Reference](references/JOBS-XML.md)):
 - `<job>` children must appear in order: `description → parameters → flow/split → rules → triggers`.
 - The cartridge carrying the step's `steptypes.json` + module must be deployed and on the cartridge path before the job can resolve the step type.
 
-After import, run it with `b2c job run MyNightlyExport --wait` (see the `skill://b2c-job` skill).
+After import, run it with `b2c job run MyNightlyExport --wait` (see the `b2c-cli:b2c-job` skill).
 
 ## Task-Oriented Steps
 
@@ -409,7 +409,7 @@ exports.afterStep = function (success, parameters, stepExecution) {
 
 Custom steps are only half of a job flow. B2C Commerce also ships **standard (system) job steps** — built-in step **type IDs** you add to a flow in **Business Manager → Administration → Operations → Jobs**, or reference by type ID in a `jobs.xml` flow inside a site-import archive. Unlike custom steps, you do **not** declare these in `steptypes.json`; they are always available. Use them for catalog/inventory/price/content/coupon/custom-object import & export, order export, and similar platform operations — and chain them with your custom steps.
 
-**Do not guess standard step type IDs or their parameters.** The full catalog — every step's purpose plus its configuration parameters (required, defaults, allowed values) — is bundled with the CLI and searchable through the `skill://b2c-docs` skill:
+**Do not guess standard step type IDs or their parameters.** The full catalog — every step's purpose plus its configuration parameters (required, defaults, allowed values) — is bundled with the CLI and searchable through the `b2c-cli:b2c-docs` skill:
 
 ```bash
 # Browse the catalog of standard step type IDs
@@ -447,7 +447,7 @@ Import steps share a common set of file-handling parameters (`WorkingFolder`, `F
 
 ### File-drop feeds (external system → scheduled import)
 
-A common integration shape: an external system (ERP, warehouse, PIM) uploads a file over WebDAV to a folder under `IMPEX/src/`, and a scheduled job on the instance imports whatever is there. Use a standard import step with `NoFilesFoundHandling` set to `NO_FILES_FOUND` or `OK` (so an empty run doesn't fail) and `AfterImportFileHandling` set to `Archive` or `Delete` (so the next run doesn't import the same file again). Give the job a `<run-recurring>` trigger that lists every weekday (see the [jobs.xml reference](references/JOBS-XML.md#run-recurring-scheduled)). To deploy the job definition with the code, put `jobs.xml` in cartridge metadata and apply it with `b2c job import-set` (`skill://b2c-import-set-migrations`).
+A common integration shape: an external system (ERP, warehouse, PIM) uploads a file over WebDAV to a folder under `IMPEX/src/`, and a scheduled job on the instance imports whatever is there. Use a standard import step with `NoFilesFoundHandling` set to `NO_FILES_FOUND` or `OK` (so an empty run doesn't fail) and `AfterImportFileHandling` set to `Archive` or `Delete` (so the next run doesn't import the same file again). Give the job a `<run-recurring>` trigger that lists every weekday (see the [jobs.xml reference](references/JOBS-XML.md#run-recurring-scheduled)). To deploy the job definition with the code, put `jobs.xml` in cartridge metadata and apply it with `b2c job import-set` (`b2c-cli:b2c-import-set-migrations`).
 
 ### Referencing an IMPEX-staged file from a prior step
 
@@ -518,7 +518,7 @@ Some standard steps overlap with `b2c` CLI commands (the CLI's `b2c job import`/
 - **Use an in-flow standard step** when the file is produced or already staged **on the instance** — especially when an earlier step in the same flow generated it (no round-trip), when it should run on a Business Manager schedule, or when it must follow custom processing server-side. Example: the standard `ImportCatalog` step consuming a catalog XML that a prior custom step wrote to IMPEX.
 - **Use the CLI** (`b2c job import`, `b2c job export`) when you are moving data **between your machine and the instance** — uploading a local archive, downloading an export, or scripting a one-off from CI.
 
-Rule of thumb: data already on (or generated on) the instance → in-flow standard step; data crossing the machine/instance boundary → CLI. See the `skill://b2c-job` skill for the CLI side.
+Rule of thumb: data already on (or generated on) the instance → in-flow standard step; data crossing the machine/instance boundary → CLI. See the `b2c-cli:b2c-job` skill for the CLI side.
 
 ## Best Practices
 
@@ -532,9 +532,9 @@ Rule of thumb: data already on (or generated on) the instance → in-flow standa
 
 ## Related Skills
 
-- `skill://b2c-job` - For **running** existing jobs and importing site archives via CLI
-- `skill://b2c-replication` - Ready-made job definitions for `ExecuteCodeReplication` / `ExecuteDataReplication` with JSON replication configuration
-- `skill://b2c-docs` - To look up standard job step type IDs and their parameters (`b2c docs read job-steps`, `b2c docs read <TypeID>`)
+- `b2c-cli:b2c-job` - For **running** existing jobs and importing site archives via CLI
+- `b2c-cli:b2c-replication` - Ready-made job definitions for `ExecuteCodeReplication` / `ExecuteDataReplication` with JSON replication configuration
+- `b2c-cli:b2c-docs` - To look up standard job step type IDs and their parameters (`b2c docs read job-steps`, `b2c docs read <TypeID>`)
 - `skill://b2c-webservices` - When job steps need to call external HTTP services or APIs, use the webservices skill for service configuration and HTTP client patterns
 
 ## Detailed Reference

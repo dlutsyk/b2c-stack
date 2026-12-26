@@ -270,9 +270,9 @@ See [Testing Reference](references/TESTING.md) for curl examples and authenticat
 
 ## Related Skills
 
-- `skill://b2c-code` - Deploying cartridges and activating code versions
-- `skill://b2c-scapi-custom` - Checking Custom API registration status
-- `skill://b2c-slas` - Creating SLAS clients for testing Shopper APIs
+- `b2c-cli:b2c-code` - Deploying cartridges and activating code versions
+- `b2c-cli:b2c-scapi-custom` - Checking Custom API registration status
+- `b2c-cli:b2c-slas` - Creating SLAS clients for testing Shopper APIs
 - `skill://b2c-webservices` - Service configuration for external calls
 
 ## Reference Documentation

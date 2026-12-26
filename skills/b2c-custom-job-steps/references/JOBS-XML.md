@@ -15,7 +15,7 @@ my-job-archive/
 └── jobs.xml          # <-- archive root
 ```
 
-After import, the job appears in **Business Manager > Administration > Operations > Jobs** and can be triggered with `b2c job run <job-id>` (see the `skill://b2c-job` skill).
+After import, the job appears in **Business Manager > Administration > Operations > Jobs** and can be triggered with `b2c job run <job-id>` (see the `b2c-cli:b2c-job` skill).
 
 ## Namespace & Schema
 
@@ -209,5 +209,5 @@ If the import fails with a schema validation error, the most common causes are a
 ## Related
 
 - [steptypes.json Reference](STEPTYPES-JSON.md) — declaring the step types referenced by `<step type="...">`.
-- `skill://b2c-job` — running the imported job (`b2c job run`) and importing the archive (`b2c job import`).
-- `skill://b2c-site-import-export` — site archive structure (`jobs.xml` is a root-level archive file).
+- `b2c-cli:b2c-job` — running the imported job (`b2c job run`) and importing the archive (`b2c job import`).
+- `b2c-cli:b2c-site-import-export` — site archive structure (`jobs.xml` is a root-level archive file).

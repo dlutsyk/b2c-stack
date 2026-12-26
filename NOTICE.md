@@ -2,11 +2,7 @@
 
 The skills under `skills/` (except `skills/b2c-mode`) are copies of work by Salesforce, Inc. from [SalesforceCommerceCloud/b2c-developer-tooling](https://github.com/SalesforceCommerceCloud/b2c-developer-tooling), Apache License 2.0, copyright (c) 2024 Salesforce, Inc. The license text is in `LICENSE`. The copied commit is in `.upstream-sha`.
 
-Sources in that repository:
-
-- `skills/b2c`, `skills/b2c-cli`, `skills/b2c-ops`, `skills/b2c-agentic`, `skills/storefront-next`
-- `packages/b2c-dx-mcp/skills`
-- `packages/b2c-dx-mcp/vendor/cap-dev/skills`
+Source in that repository: `skills/b2c`.
 
 ## Changes to the copied files
 

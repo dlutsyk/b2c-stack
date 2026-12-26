@@ -59,7 +59,8 @@ function runChecks() {
     }
   }
 
-  for (const file of [...markdownFiles(SKILLS), join(ROOT, "omp", "routing.md"), join(ROOT, "claude", "routing.md")]) {
+  // Vendored skills link to upstream skills that are not vendored, so only our own files are checked.
+  for (const file of [...markdownFiles(join(SKILLS, MODE)), join(ROOT, "omp", "routing.md"), join(ROOT, "claude", "routing.md")]) {
     const text = readFileSync(file, "utf8");
     for (const [url, name, path] of text.matchAll(SKILL_URL)) {
       const target = join(SKILLS, name, path);

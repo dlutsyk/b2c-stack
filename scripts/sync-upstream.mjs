@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Copies the B2C skill collections from a clone of b2c-developer-tooling into skills/.
+// Copies the B2C skill collection from a clone of b2c-developer-tooling into skills/.
 import { execFileSync } from "node:child_process";
 import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
@@ -22,16 +22,8 @@ const SKILLS = join(ROOT, "skills");
 const OWN_SKILL = "b2c-mode";
 const SKIPPED_DIRS = new Set(["evals"]);
 
-// [collection, folder in the upstream clone that holds <skill>/SKILL.md]
-const SOURCES = [
-  ["b2c", "skills/b2c/skills"],
-  ["b2c-cli", "skills/b2c-cli/skills"],
-  ["b2c-ops", "skills/b2c-ops/skills"],
-  ["b2c-agentic", "skills/b2c-agentic/skills"],
-  ["storefront-next", "skills/storefront-next/skills"],
-  ["mcp", "packages/b2c-dx-mcp/skills"],
-  ["cap-dev", "packages/b2c-dx-mcp/vendor/cap-dev/skills"],
-];
+// [collection, folder in the upstream clone that holds <skill>/SKILL.md]. Other upstream collections are not vendored.
+const SOURCES = [["b2c", "skills/b2c/skills"]];
 
 const skillDirs = (folder) =>
   readdirSync(folder).filter((name) => existsSync(join(folder, name, "SKILL.md")));

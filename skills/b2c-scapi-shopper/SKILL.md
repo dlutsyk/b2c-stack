@@ -12,7 +12,7 @@ For backend management use the `b2c-scapi-admin` skill.
 ## Tool choice
 
 When B2C MCP is available:
-- Read `skill://b2c-mcp-scapi/SKILL.md` once through resources or `skills_read` before
+- Read `skill://mcp/b2c-mcp-scapi/SKILL.md` once through resources or `skills_read` before
   code-mode tools; pass `skillRead: true`.
 - `scapi_search` with `authType: "shopper"` discovers bundled contracts offline.
   Find method/path/operationId first, then selected inputs, response fields, and
