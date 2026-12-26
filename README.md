@@ -6,7 +6,7 @@ An omp and Claude Code plugin that gives the agent the Salesforce B2C Commerce s
 
 - Every skill sets `disable-model-invocation: true`. omp lists no skill description in the system prompt. The 20 upstream descriptions would otherwise cost about 10,700 characters in every session (measured on the vendored copy).
 - The extension in `omp/index.mjs` adds one short instruction (`omp/routing.md`, 754 characters) to the main agent. It says: for B2C work, read `skill://b2c-mode`.
-- `skills/b2c-mode` is the router. It holds the rules and a table of 2 playbooks in `playbooks/`. Each playbook is a short list of steps that names the skills to read, in order.
+- `skills/b2c-mode` is the router. It holds the rules and a table of 2 playbooks in `playbooks/`: `cartridge-change` (server-side cartridge work) and `scapi-integration` (SCAPI and SLAS). Each playbook is a short list of steps that names the skills to read, in order.
 - The agent reads a skill by URL (`skill://<name>`, `skill://<name>/references/<file>.md`) only when a step needs it.
 - `skills/b2c-mode/catalog.md` lists every skill with a one-line summary. It is the fallback when no playbook fits.
 - In Claude Code, the hook in `hooks/hooks.json` does the same job as the omp extension. At session start it prints the skills directory and `claude/routing.md`. Claude Code has no `skill://` URLs, so the routing text maps `skill://<name>` to `<skills dir>/<name>/SKILL.md` for the Read tool.
@@ -24,8 +24,8 @@ Benefits:
 ## Contents
 
 - 20 skills from the `b2c` collection of [SalesforceCommerceCloud/b2c-developer-tooling](https://github.com/SalesforceCommerceCloud/b2c-developer-tooling), pinned in `.upstream-sha`.
-- Not included: the other upstream collections (`b2c-cli`, `b2c-ops`, `b2c-agentic`, `storefront-next`, the MCP skills, `cap-dev`). Some vendored skills still link to skills from those collections. Those links do not resolve.
-- The skills are flat: `skill://b2c-job-health`, not `skill://b2c-ops/b2c-job-health`. The sync script rewrites the upstream collection-qualified references to match.
+- Not included: the other upstream collections (`b2c-cli`, `b2c-ops`, `b2c-agentic`, `storefront-next`, the MCP skills, `cap-dev`). Some vendored skills still link to skills from those collections, as `skill://<name>` or `b2c-cli:<name>`. Those links do not resolve.
+- The skills are flat: `skill://b2c-hooks`, not `skill://b2c/b2c-hooks`. The sync script rewrites the `b2c` collection-qualified references to match.
 
 ## Install in omp
 
@@ -57,7 +57,7 @@ node scripts/sync-upstream.mjs /tmp/b2c-up
 node scripts/check.mjs
 ```
 
-The sync script replaces every vendored skill, so do not edit them by hand. Put your own guidance in `skills/b2c-mode`. A new upstream skill appears in `catalog.md` at once. Add it to a playbook if a step needs it.
+The sync script replaces every vendored skill, so do not edit them by hand. Put your own guidance in `skills/b2c-mode`. A new skill in the upstream `b2c` collection appears in `catalog.md` at once. Add it to a playbook if a step needs it.
 
 ## Check
 

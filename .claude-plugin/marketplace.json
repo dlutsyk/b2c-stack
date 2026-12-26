@@ -4,7 +4,7 @@
     "name": "Dmytro Lutsyk",
     "url": "https://github.com/dlutsyk"
   },
-  "description": "B2C Commerce and Storefront Next skills for omp and Claude Code, loaded on demand.",
+  "description": "B2C Commerce skills for omp and Claude Code, loaded on demand.",
   "plugins": [
     {
       "name": "b2c-stack",
