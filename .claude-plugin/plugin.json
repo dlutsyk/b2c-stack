@@ -1,0 +1,12 @@
+{
+  "name": "b2c-stack",
+  "displayName": "b2c-stack",
+  "version": "0.1.0",
+  "description": "Salesforce B2C Commerce and Storefront Next skills for omp, read on demand through one mode skill and playbooks. A vendored copy of SalesforceCommerceCloud/b2c-developer-tooling skills; NOTICE.md records the source.",
+  "author": {
+    "name": "Dmytro Lutsyk",
+    "url": "https://github.com/dlutsyk"
+  },
+  "license": "Apache-2.0",
+  "keywords": ["b2c-commerce", "sfcc", "storefront-next", "scapi", "playbooks", "omp"]
+}

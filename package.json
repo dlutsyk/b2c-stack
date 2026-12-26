@@ -1,0 +1,9 @@
+{
+  "name": "b2c-stack",
+  "version": "0.1.0",
+  "private": true,
+  "license": "Apache-2.0",
+  "omp": {
+    "extensions": ["./omp/index.mjs"]
+  }
+}

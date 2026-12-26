@@ -1,0 +1,55 @@
+# b2c-stack
+
+An omp plugin that gives the agent the Salesforce B2C Commerce and Storefront Next skills without loading them into the session context. It follows the approach of senior-stack (`../senior-mode`).
+
+## How it works
+
+- Every skill sets `disable-model-invocation: true`. omp lists no skill description in the system prompt. The 100 upstream descriptions would otherwise cost 53,528 characters in every session (measured on the vendored copy).
+- The extension in `omp/index.mjs` adds one short instruction (`omp/routing.md`, 866 characters) to the main agent. It says: for B2C work, read `skill://b2c-mode`.
+- `skills/b2c-mode` is the router. It holds the rules and a table of 12 playbooks in `playbooks/`. Each playbook is a short list of steps that names the skills to read, in order.
+- The agent reads a skill by URL (`skill://<name>`, `skill://<name>/references/<file>.md`) only when a step needs it.
+- `skills/b2c-mode/catalog.md` lists every skill with a one-line summary. It is the fallback when no playbook fits.
+
+## Contents
+
+- 100 skills from [SalesforceCommerceCloud/b2c-developer-tooling](https://github.com/SalesforceCommerceCloud/b2c-developer-tooling), pinned in `.upstream-sha`: `b2c`, `b2c-cli`, `b2c-ops`, `b2c-agentic`, `storefront-next`, the MCP skills (`b2c-mcp-*`), and `cap-dev`.
+- Not included: `storefront-next-figma`, `figma-to-sfnext-pagedesigner` (they need the Figma MCP), `b2c-python-sdk`, `b2c-experimental`.
+- The skills are flat: `skill://b2c-job-health`, not `skill://b2c-ops/b2c-job-health`. The sync script rewrites the upstream collection-qualified references to match.
+
+## Install
+
+```
+omp plugin link /Users/dlutsyk/Documents/workspace/b2c-stack
+```
+
+Start a new session. If the repository gets a remote, `omp plugin marketplace add <owner>/b2c-stack` and `omp plugin install b2c-stack@b2c-stack` also work.
+
+The skills use the B2C MCP or the `b2c` CLI. To mount the MCP for one session:
+
+```
+o2ctl mcp mount b2c-dx-mcp -- npx -y @salesforce/b2c-dx-mcp@latest
+```
+
+Do not install the upstream `b2c` plugins next to this one. They load every description into the context, and the skill names collide.
+
+## Update from upstream
+
+```
+git clone --depth 1 https://github.com/SalesforceCommerceCloud/b2c-developer-tooling /tmp/b2c-up
+node scripts/sync-upstream.mjs /tmp/b2c-up
+node scripts/check.mjs
+```
+
+The sync script replaces every vendored skill, so do not edit them by hand. Put your own guidance in `skills/b2c-mode`. A new upstream skill appears in `catalog.md` at once. Add it to a playbook if a step needs it.
+
+## Check
+
+```
+node scripts/check.mjs
+```
+
+It checks the frontmatter of every skill, that every `skill://` reference resolves, that the playbook table matches the files, and that the catalog lists every skill.
+
+## License
+
+Apache-2.0. See `LICENSE` and `NOTICE.md`.
