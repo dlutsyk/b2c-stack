@@ -19,10 +19,11 @@ An omp plugin that gives the agent the Salesforce B2C Commerce and Storefront Ne
 ## Install
 
 ```
-omp plugin link /Users/dlutsyk/Documents/workspace/b2c-stack
+omp plugin marketplace add dlutsyk/b2c-stack
+omp plugin install b2c-stack@b2c-stack
 ```
 
-Start a new session. If the repository gets a remote, `omp plugin marketplace add <owner>/b2c-stack` and `omp plugin install b2c-stack@b2c-stack` also work.
+Start a new session. To run a local clone instead, use `omp plugin link /path/to/b2c-stack`. Remove one of the two before you add the other, because both have the package name `b2c-stack`.
 
 The skills use the B2C MCP or the `b2c` CLI. To mount the MCP for one session:
 
