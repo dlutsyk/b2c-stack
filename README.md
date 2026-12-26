@@ -1,6 +1,6 @@
 # b2c-stack
 
-An omp plugin that gives the agent the Salesforce B2C Commerce and Storefront Next skills without loading them into the session context.
+An omp and Claude Code plugin that gives the agent the Salesforce B2C Commerce and Storefront Next skills without loading them into the session context.
 
 ## How it works
 
@@ -9,6 +9,7 @@ An omp plugin that gives the agent the Salesforce B2C Commerce and Storefront Ne
 - `skills/b2c-mode` is the router. It holds the rules and a table of 12 playbooks in `playbooks/`. Each playbook is a short list of steps that names the skills to read, in order.
 - The agent reads a skill by URL (`skill://<name>`, `skill://<name>/references/<file>.md`) only when a step needs it.
 - `skills/b2c-mode/catalog.md` lists every skill with a one-line summary. It is the fallback when no playbook fits.
+- In Claude Code, the hook in `hooks/hooks.json` does the same job as the omp extension. At session start it prints the skills directory and `claude/routing.md`. Claude Code has no `skill://` URLs, so the routing text maps `skill://<name>` to `<skills dir>/<name>/SKILL.md` for the Read tool.
 
 ## Why skills stay out of the context
 
@@ -26,7 +27,7 @@ Benefits:
 - Not included: `storefront-next-figma`, `figma-to-sfnext-pagedesigner` (they need the Figma MCP), `b2c-python-sdk`, `b2c-experimental`.
 - The skills are flat: `skill://b2c-job-health`, not `skill://b2c-ops/b2c-job-health`. The sync script rewrites the upstream collection-qualified references to match.
 
-## Install
+## Install in omp
 
 ```
 omp plugin marketplace add dlutsyk/b2c-stack
@@ -42,6 +43,17 @@ o2ctl mcp mount b2c-dx-mcp -- npx -y @salesforce/b2c-dx-mcp@latest
 ```
 
 Do not install the upstream `b2c` plugins next to this one. They load every description into the context, and the skill names collide.
+
+## Install in Claude Code
+
+```
+/plugin marketplace add dlutsyk/b2c-stack
+/plugin install b2c-stack@b2c-stack
+```
+
+Start a new session. To mount the MCP, run `claude mcp add b2c-dx-mcp -- npx -y @salesforce/b2c-dx-mcp@latest`.
+
+Each skill sets `disable-model-invocation: true`, so Claude Code lists no skill description. You can still start the router with `/b2c-stack:b2c-mode`.
 
 ## Update from upstream
 

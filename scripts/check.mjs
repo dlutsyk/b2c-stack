@@ -59,7 +59,7 @@ function runChecks() {
     }
   }
 
-  for (const file of [...markdownFiles(SKILLS), join(ROOT, "omp", "routing.md")]) {
+  for (const file of [...markdownFiles(SKILLS), join(ROOT, "omp", "routing.md"), join(ROOT, "claude", "routing.md")]) {
     const text = readFileSync(file, "utf8");
     for (const [url, name, path] of text.matchAll(SKILL_URL)) {
       const target = join(SKILLS, name, path);
