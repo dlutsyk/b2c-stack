@@ -10,6 +10,16 @@ An omp plugin that gives the agent the Salesforce B2C Commerce and Storefront Ne
 - The agent reads a skill by URL (`skill://<name>`, `skill://<name>/references/<file>.md`) only when a step needs it.
 - `skills/b2c-mode/catalog.md` lists every skill with a one-line summary. It is the fallback when no playbook fits.
 
+## Why skills stay out of the context
+
+omp puts the description of every skill into the system prompt, in every session. With `disable-model-invocation: true` it skips them, so the context holds only the 866-character routing instruction. The skill text enters the context only when the agent reads `skill://<name>`.
+
+Benefits:
+
+- A session with no B2C work pays almost nothing, instead of 53,528 characters.
+- A B2C session loads only the skills that its playbook names, so the context stays small and focused.
+- The model has less irrelevant text, so it picks the correct skill more reliably.
+
 ## Contents
 
 - 100 skills from [SalesforceCommerceCloud/b2c-developer-tooling](https://github.com/SalesforceCommerceCloud/b2c-developer-tooling), pinned in `.upstream-sha`: `b2c`, `b2c-cli`, `b2c-ops`, `b2c-agentic`, `storefront-next`, the MCP skills (`b2c-mcp-*`), and `cap-dev`.
