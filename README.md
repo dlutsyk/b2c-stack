@@ -1,6 +1,6 @@
 # b2c-stack
 
-An omp plugin that gives the agent the Salesforce B2C Commerce and Storefront Next skills without loading them into the session context. It follows the approach of senior-stack (`../senior-mode`).
+An omp plugin that gives the agent the Salesforce B2C Commerce and Storefront Next skills without loading them into the session context.
 
 ## How it works
 
