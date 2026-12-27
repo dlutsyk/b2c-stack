@@ -45,6 +45,13 @@ Do not install the upstream `b2c` plugins next to this one. They load every desc
 /plugin install b2c-stack@b2c-stack
 ```
 
+Or from the shell:
+
+```
+claude plugin marketplace add dlutsyk/b2c-stack
+claude plugin install b2c-stack@b2c-stack
+```
+
 Start a new session.
 
 Each skill sets `disable-model-invocation: true`, so Claude Code lists no skill description. You can still start the router with `/b2c-stack:b2c-mode`.
